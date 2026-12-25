@@ -18,7 +18,7 @@ jobs:
     - name: Test
       shell: cmd
       run: |
-        refreshenv
+        call refreshenv
         dvc doctor
     - name: Publish
       if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
