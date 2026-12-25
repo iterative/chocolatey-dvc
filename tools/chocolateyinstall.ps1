@@ -3,9 +3,9 @@ Update-SessionEnvironment
 Set-PSDebug -Trace 1
 $ErrorActionPreference = "Stop"
 
-$version = '3.67.1'
+$version = '3.68.0'
 $url = "https://pypi.io/packages/source/d/dvc/dvc-$version.tar.gz"
-$checksum = '0a941016a10ac8c99b5342e5a964c9bff29c191f7b3539ff3e04910d828f82ab'
+$checksum = '0adbec0ab6d6bf1fb4cd4bdabd96191d3b5aa7d2805b385953cefa35fadd2631'
 $toolsDir = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 $tarFile = "$toolsDir\dvc-$version.tar"
 $targzFile = "$tarFile.gz"
