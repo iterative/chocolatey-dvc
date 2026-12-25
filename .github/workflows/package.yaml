@@ -5,10 +5,10 @@ jobs:
     runs-on: windows-2022
     steps:
     - uses: actions/checkout@v6
-    - name: Set up Python 3.14
+    - name: Set up Python 3.15
       uses: actions/setup-python@v6
       with:
-        python-version: '3.14'
+        python-version: '3.15'
     - name: Build
       shell: cmd
       run: choco pack -v
@@ -18,7 +18,7 @@ jobs:
     - name: Test
       shell: cmd
       run: |
-        refreshenv
+        call refreshenv
         dvc doctor
     - name: Publish
       if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}

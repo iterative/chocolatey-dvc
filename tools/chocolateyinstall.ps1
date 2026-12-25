@@ -24,7 +24,14 @@ if (Test-Path "$tarFile") {
 Set-Location -Path "$projDir"
 New-Item -Path "dvc" -Name "_build.py" -ItemType "file" -Value "PKG = 'choco'" -Force
 
+# pip writes warnings to stderr, which "Stop" turns into a fatal error even when
+# pip succeeds. Rely on its exit code instead.
+$ErrorActionPreference = "Continue"
+
 python -m pip install --upgrade pip
+if ($LASTEXITCODE -ne 0) { throw "pip upgrade failed with exit code $LASTEXITCODE" }
+
 # NOTE: not installing pyarrow, as it doesn't have wheels for Windows Server 2012,
 # see https://gist.github.com/choco-bot/d72732943836c947633625b1428a3f2c#file-install-txt-L1292
 python -m pip install ".[gs,s3,azure,oss,ssh,gdrive]"
+if ($LASTEXITCODE -ne 0) { throw "dvc install failed with exit code $LASTEXITCODE" }
